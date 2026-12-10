@@ -15,7 +15,7 @@ rig-os is built on [Bazzite](https://bazzite.gg) (`bazzite-nvidia:stable`). GitH
 1. **GTX 1080 driver guard.** The build stops if the base image does not carry NVIDIA's closed 580 legacy driver. NVIDIA's newer drivers (590+) and the open kernel modules do not support GTX 10-series cards.
 2. **Bigger NVIDIA shader cache.** 12 GB instead of 1 GB, and the driver no longer deletes old shaders. Less stutter after game updates.
 3. **Monitoring tools.** `nvtop` (GPU), `btop` (CPU and RAM).
-4. **Apps installed on first boot.** Heroic (Epic and GOG), Discord, OBS Studio, ProtonPlus. Edit `system_files/usr/share/rig-os/flatpaks.list` to change the list.
+4. **Discord installed on first boot.** Steam is already part of Bazzite.
 5. **Faster Steam shader processing.** Steam compiles Vulkan shaders on all 8 CPU cores instead of one.
 6. **`ujust` commands.**
    - `ujust rig-info`: GPU, driver, CPU, kernel and image status

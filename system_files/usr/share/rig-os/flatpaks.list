@@ -1,12 +1,1 @@
-# rig-os Flatpak apps. One Flathub app ID per line. Lines that start with # are skipped.
-# Add or remove apps here, push to GitHub, then update. New apps install on the next boot.
-# Find app IDs at https://flathub.org
-
-# Epic Games and GOG launcher
-com.heroicgameslauncher.hgl
-# Voice and text chat
 com.discordapp.Discord
-# Screen recording and streaming
-com.obsproject.Studio
-# Proton-GE and other compatibility tool manager
-com.vysp3r.ProtonPlus
