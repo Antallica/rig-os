@@ -1,1 +1,3 @@
+# rig-os Flatpak apps. One Flathub app ID per line.
+# Steam is already part of Bazzite, so it is not listed here.
 com.discordapp.Discord
