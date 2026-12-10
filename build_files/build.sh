@@ -32,9 +32,8 @@ chmod 0755 /usr/libexec/rig-os-flatpaks /usr/libexec/rig-os-steam-tweaks
 ### 3. Extra packages
 # Bazzite already ships Steam, Lutris, MangoHud, gamescope and Proton tools.
 # nvtop: live GPU load, VRAM and temperature monitor
-# goverlay: settings window for the MangoHud in-game overlay
 # btop: CPU, memory and process monitor
-dnf5 install -y nvtop goverlay btop
+dnf5 install -y nvtop btop
 
 ### 4. Add the rig-os commands to ujust
 echo 'import "/usr/share/ublue-os/just/99-rig-os.just"' >> /usr/share/ublue-os/justfile
