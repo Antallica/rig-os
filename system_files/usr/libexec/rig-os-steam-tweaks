@@ -1,0 +1,27 @@
+#!/bin/bash
+# rig-os Steam tweaks
+# Author: Anthony Collins
+# Runs at each login from rig-os-steam-tweaks.service (user service).
+# Sets Steam's Vulkan shader pre-compile to use every CPU core (8 on an i7-9700K).
+# Without this, Steam can compile shaders on one core only.
+
+set -euo pipefail
+
+steam_dir="${HOME}/.steam/steam"
+cfg="${steam_dir}/steam_dev.cfg"
+setting="unShaderBackgroundProcessingThreads"
+
+# Steam creates ~/.steam/steam on its first start. Do nothing before that.
+if [[ ! -d "${steam_dir}" ]]; then
+    echo "rig-os: Steam not set up yet. Skipping."
+    exit 0
+fi
+
+# Keep any value the user set by hand.
+if [[ -f "${cfg}" ]] && grep -q "^${setting}" "${cfg}"; then
+    echo "rig-os: ${setting} already set. Nothing to do."
+    exit 0
+fi
+
+echo "${setting} $(nproc)" >> "${cfg}"
+echo "rig-os: set ${setting} to $(nproc) in ${cfg}"

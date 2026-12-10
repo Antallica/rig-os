@@ -1,0 +1,39 @@
+#!/bin/bash
+# rig-os Flatpak installer
+# Author: Anthony Collins
+# Installs every app in /usr/share/rig-os/flatpaks.list from Flathub (system-wide).
+# Runs from rig-os-flatpaks.service. Skips the work when the list has not changed.
+
+set -euo pipefail
+
+list=/usr/share/rig-os/flatpaks.list
+state_dir=/var/lib/rig-os
+stamp="${state_dir}/flatpaks.sha256"
+
+mkdir -p "${state_dir}"
+current_hash="$(sha256sum "${list}" | cut -d' ' -f1)"
+
+if [[ -f "${stamp}" && "$(cat "${stamp}")" == "${current_hash}" ]]; then
+    echo "rig-os: Flatpak list unchanged. Nothing to do."
+    exit 0
+fi
+
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+failed=0
+while IFS= read -r app; do
+    app="${app%%#*}"
+    app="${app//[[:space:]]/}"
+    [[ -z "${app}" ]] && continue
+    echo "rig-os: installing ${app}"
+    if ! flatpak install --system --noninteractive --or-update flathub "${app}"; then
+        echo "rig-os: FAILED to install ${app}" >&2
+        failed=1
+    fi
+done < "${list}"
+
+# Write the stamp only when every app installed, so a failed app is tried again next boot.
+if [[ ${failed} -eq 0 ]]; then
+    echo "${current_hash}" > "${stamp}"
+fi
+exit ${failed}

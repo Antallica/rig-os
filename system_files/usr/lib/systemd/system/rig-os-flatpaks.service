@@ -1,0 +1,13 @@
+[Unit]
+Description=rig-os: install gaming Flatpak apps from Flathub
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/rig-os-flatpaks
+# Retry on the next boot if Flathub is down. The script skips work when nothing changed.
+TimeoutStartSec=30min
+
+[Install]
+WantedBy=multi-user.target

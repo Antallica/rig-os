@@ -1,0 +1,9 @@
+[Unit]
+Description=rig-os: let Steam compile Vulkan shaders on every CPU core
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/rig-os-steam-tweaks
+
+[Install]
+WantedBy=default.target
